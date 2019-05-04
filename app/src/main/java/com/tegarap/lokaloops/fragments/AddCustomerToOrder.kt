@@ -25,6 +25,10 @@ class AddCustomerToOrder : Fragment() {
         btn_back.setOnClickListener {
             kembali()
         }
+
+        btn_add_customer.setOnClickListener{
+            createCustomer()
+        }
     }
 
     private fun kembali() {
@@ -36,6 +40,14 @@ class AddCustomerToOrder : Fragment() {
         fragmentTransaction.commit()
     }
 
+    fun createCustomer(){
+        val createCostumer = CreateCustomer()
+        val fragmentManager = fragmentManager
+        val fragmentTransaction = fragmentManager!!.beginTransaction()
+        fragmentTransaction.replace(R.id.container, createCostumer)
+        fragmentTransaction.addToBackStack(null)
+        fragmentTransaction.commit()
+    }
 
     companion object {
 
